@@ -1,77 +1,236 @@
 <!DOCTYPE html>
-
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="JiznZoSvCejlWz1wKy09VFb_nQMbAbvuEmKZkteCokg" />
     <title>Omnession - অন্বেষণ</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons for Social & Buttons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        /* CSS Reset & Basic Setup */
+        * {
             margin: 0;
             padding: 0;
-            background-color: #f4f7f6;
-            color: #333;
-            text-align: center;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
         }
 
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
         header {
-            background: #2c3e50;
-            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInDown 1s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00d2ff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #3a7bd5;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login {
+            border: 2px solid #00d2ff;
+            color: #00d2ff;
+        }
+
+        .btn-login:hover {
+            background: #00d2ff;
+            color: #0f2027;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+
+        .btn-signup {
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.5);
+        }
+
+        /* Hero / Main Content Box */
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
             padding: 40px 20px;
+            flex-grow: 1;
         }
 
-        h1 {
-            margin: 0;
-            font-size: 2.5rem;
-            letter-spacing: 2px;
-        }
-
-        .container {
-            padding: 50px 20px;
-            max-width: 800px;
-            margin: auto;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        p {
-            font-size: 1.2rem;
-            line-height: 1.6;
-        }
-
-        footer {
-            background: #34495e;
-            color: white;
-            padding: 15px;
-            position: fixed;
-            bottom: 0;
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 650px;
             width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .glass-card h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .glass-card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 35px;
+        }
+
+        /* Social Link Button (Facebook) */
+        .social-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 32px;
+            background: #1877f2;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4);
+        }
+
+        .social-link-btn:hover {
+            background: #145dbf;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 0.9rem;
+            color: #9ca3af;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .glass-card {
+                padding: 30px 20px;
+            }
+            .glass-card h1 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Header Section -->
     <header>
-        <h1>Omnession - অন্বেষণ</h1>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-compass"></i> Omnession
+        </a>
+        <div class="auth-buttons">
+            <a href="#" class="btn btn-login">লগইন</a>
+            <a href="#" class="btn btn-signup">সাইন আপ</a>
+        </div>
     </header>
 
-    <div class="container">
-        <div class="card">
-            <h2>স্বাগতম!</h2>
-            <p>আমাদের অফিসিয়াল ওয়েবসাইটে আপনাকে স্বাগতম। আমরা আমাদের সেরা কনটেন্ট এবং সেবার মাধ্যমে আপনার অভিজ্ঞতায় নতুন মাত্রা যোগ করতে প্রতিশ্রুতিবদ্ধ।</p>
+    <!-- Main Content Area -->
+    <main>
+        <div class="glass-card">
+            <h1>Omnession — অন্বেষণ</h1>
+            <p>আমাদের অফিসিয়াল ওয়েবসাইটে আপনাকে স্বাগতম। আমরা আমাদের প্ল্যাটফর্মে আপনাকে সেরা অভিজ্ঞতা প্রদান করার জন্য সর্বদা কাজ করছি।</p>
+            
+            <!-- Facebook Direct Link Button -->
+            <!-- 'href' এর জায়গায় আপনার আসল ফেসবুক পেজ বা আইডির লিংক বসিয়ে নিন -->
+            <a href="https://facebook.com" target="_blank" class="social-link-btn">
+                <i class="fa-brands fa-facebook-f"></i> আমাদের ফেসবুক পেজে যান
+            </a>
         </div>
-    </div>
+    </main>
 
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 Omnession. All Rights Reserved.</p>
     </footer>
 
 </body>
-</html>
+                </html>
+                
